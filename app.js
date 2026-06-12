@@ -108,7 +108,7 @@ function renderTabla() {
     <tr>
       <td><span class="num-chip">${i + 1}</span></td>
       <td>${esc(r.nombre || "")}</td>
-      <td>${esc(r.cc || "")}</td>
+      <td class="col-cc">${esc(r.cc || "")}</td>
       <td>${esc(r.telefono || "")}</td>
       <td>
         <div class="td-actions">
