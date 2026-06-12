@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Base de Datos — Personas</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="layout">
+
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+          <span>Personas</span>
+        </div>
+        <button class="btn-primary" onclick="abrirModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Agregar
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre o C.C..." oninput="filtrar()" />
+        </div>
+        <div class="count-badge" id="countBadge">— registros</div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table id="tabla">
+            <thead>
+              <tr>
+                <th class="col-num">#</th>
+                <th>Nombre</th>
+                <th class="col-cc">C.C</th>
+                <th class="col-tel">Teléfono</th>
+                <th class="col-acc"></th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div id="estadoTabla" class="estado-tabla">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#aaa"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+          <p>Cargando datos...</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal agregar / editar -->
+  <div class="modal-overlay" id="modalOverlay" onclick="cerrarModal(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitulo">Nueva persona</h2>
+        <button class="btn-icon" onclick="cerrarModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editId" />
+        <div class="field">
+          <label for="fNombre">Nombre completo</label>
+          <input type="text" id="fNombre" placeholder="Ej: Juan Pérez García" autocomplete="off"/>
+        </div>
+        <div class="field">
+          <label for="fCC">Cédula de ciudadanía</label>
+          <input type="text" id="fCC" placeholder="Ej: 1020304050" autocomplete="off"/>
+        </div>
+        <div class="field">
+          <label for="fTel">Teléfono</label>
+          <input type="text" id="fTel" placeholder="Ej: 3001234567" autocomplete="off"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="cerrarModal()">Cancelar</button>
+        <button class="btn-primary" onclick="guardar()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Modal confirmación eliminar -->
+  <div class="modal-overlay" id="confirmOverlay" onclick="cerrarConfirm(event)">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Eliminar registro</h2>
+      </div>
+      <div class="modal-body">
+        <p style="color:#555; font-size:14px; line-height:1.6">¿Estás seguro de que quieres eliminar a <strong id="confirmNombre"></strong>? Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="cerrarConfirm()">Cancelar</button>
+        <button class="btn-danger" onclick="confirmarEliminar()">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
