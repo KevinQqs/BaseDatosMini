@@ -1,0 +1,18 @@
+# ─── Configuración con credenciales (NUNCA subir) ───
+config.js
+
+# ─── Sistemas operativos ───
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Editores ───
+.vscode/
+.idea/
+*.suo
+*.user
+
+# ─── Logs y temporales ───
+*.log
+*.tmp
+*.bak
